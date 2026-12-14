@@ -2,7 +2,7 @@
 
 An offline check-in board for a small group during a winter outage. Warmline helps one coordinator record who has replied, who hasn't been reached and who needs follow-up first.
 
-**[Try the hosted demo](https://warmline-winterfest.vercel.app/)**. Choose **Load sample board** to try it without entering private information. [Watch the 3:08 demo](https://youtu.be/tBdtcOJM-w8).
+**[Try the hosted demo](https://warmline-winterfest.vercel.app/)**. Choose **Load sample board** to try it without entering private information. [Watch the 3:00 judging demo](https://youtu.be/x0gaEF_Z-TI).
 
 ## Run locally
 
