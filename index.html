@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#10222b"><title>Warmline · Winter outage check-ins</title>
+<style>
+:root{color-scheme:dark;--bg:#101e27;--panel:#172b36;--line:#34505b;--text:#f7f2e9;--muted:#bbced0;--accent:#ffd395;--green:#b8efd4;--red:#ffc4b5;font:16px/1.52 system-ui,sans-serif;background:var(--bg);color:var(--text)}*{box-sizing:border-box}body{margin:0;min-width:265px;background:radial-gradient(ellipse at 88% 8%,#254a51 0,transparent 38%),var(--bg)}main,header,footer{max-width:1100px;margin:auto;padding:0 24px}header{display:flex;gap:12px;align-items:center;justify-content:space-between;padding-top:24px}.brand{font-size:1.25rem;font-weight:850}.brand span{color:var(--accent)}#signal,.badge{font-size:.78rem;font-weight:750;border-radius:999px;padding:6px 12px;background:#253e48;color:var(--green);border:1px solid var(--line)}.hero{padding:47px 0 24px}.kicker{font-size:.78rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}h1{font-size:clamp(2.55rem,7.8vw,5.25rem);line-height:.96;letter-spacing:-.07em;margin:12px 0 17px;max-width:800px}h2{font-size:1.34rem;margin:0 0 6px;letter-spacing:-.02em}p{margin:0 0 10px}.muted,small{color:var(--muted)}.hero p{max-width:660px;font-size:1.07rem}.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 0 14px}.metrics div,.panel{border:1px solid var(--line);border-radius:18px;background:var(--panel);padding:17px}.metrics strong{display:block;font-size:1.8rem;line-height:1;color:var(--accent);margin-bottom:5px}.grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:14px;align-items:start}.panel p{font-size:.93rem}.contact{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;padding:11px 0;border-bottom:1px solid #304954}.contact:last-child{border:0}.contact label{display:block;font-weight:750;overflow-wrap:anywhere}.contact small{display:block;font-size:.79rem}.contact .time{grid-column:1/-1}.urgent{color:var(--red)}select,input,button{font:inherit;border-radius:10px;min-height:42px}select,input{border:1px solid var(--line);background:#0f242e;color:var(--text);padding:7px 10px;min-width:0}button{font-weight:750;cursor:pointer;border:1px solid transparent;background:var(--accent);color:#251b0d;padding:8px 13px}button.secondary{color:var(--text);background:#263d48;border-color:var(--line)}button.text{background:transparent;color:var(--muted);padding:3px 0;text-decoration:underline}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid white;outline-offset:3px}.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.inline{display:flex;gap:8px;align-items:end}.inline label{flex:1;font-size:.82rem;color:var(--muted)}.inline input{width:100%;display:block}.checks{display:grid;gap:8px;margin:13px 0}.checks label{display:flex;gap:9px;align-items:center;padding:8px;background:#112630;border-radius:9px;font-size:.91rem}.checks input{min-height:unset;accent-color:var(--accent);width:18px;height:18px}.next{background:#10252f;border-left:4px solid var(--accent);padding:12px;margin:13px 0;border-radius:10px}.next strong{display:block;overflow-wrap:anywhere}details{margin-top:14px;color:var(--muted)}details summary{cursor:pointer}.status{min-height:1.5em;font-size:.86rem;margin-top:8px;color:var(--green)}footer{padding-top:20px;padding-bottom:28px;color:var(--muted);font-size:.84rem}a{color:var(--accent)}@media(max-width:695px){main,header,footer{padding-inline:15px}.hero{padding-top:30px}.grid{grid-template-columns:1fr}.panel,.metrics div{padding:12px}.metrics span{font-size:.79rem}}@media(max-width:340px){.contact{grid-template-columns:1fr}.contact .time{grid-column:auto}}
+</style></head>
+<body>
+<header><div class="brand"><span aria-hidden="true">◉</span> Warmline</div><span id="signal" aria-live="polite"></span></header>
+<main>
+<section class="hero"><div class="kicker">Winter outage · Offline check-in board</div><h1>Know who still needs a check-in.</h1><p class="muted">Keep a small household or neighbor list, record who you reached, and see who to try next even when the internet goes out.</p></section>
+<section class="metrics" aria-label="Check-in summary"><div><strong id="all">0</strong><span>People on this board</span></div><div><strong id="safe">0</strong><span>Checked in</span></div><div><strong id="open">0</strong><span>Still open</span></div></section>
+<div class="grid">
+<section class="panel"><h2>Check-in board</h2><p class="muted">Mark what you know after a call or in-person check. Warmline never sends a message for you.</p><div id="contacts"></div>
+<form id="add" class="row inline"><label for="person">Name or nickname<input id="person" maxlength="50" placeholder="e.g. Neighbor upstairs" required></label><button type="submit">Add person</button></form>
+<div class="row"><button class="secondary" type="button" id="sample">Load sample board</button><button class="text" type="button" id="clear">Clear board</button></div><div class="status" id="status" role="status"></div>
+</section>
+<aside class="panel"><h2>What’s next?</h2><div class="next"><strong id="next-title">No check-ins on this board</strong><small id="next-detail">Add a person or try the sample board.</small></div>
+<h2>Before your next round</h2><div id="checklist" class="checks"></div>
+<button type="button" class="secondary" id="export">Download handoff</button><details><summary>What stays on this device?</summary>No accounts, location tracking, or automatic alerts. This board is stored in this browser; the handoff file is only downloaded when you choose it. Share it manually and only with someone who should see it.</details></aside>
+</div>
+</main><footer>Coordination only. Warmline is not an emergency service and does not assess anyone’s safety.</footer>
+<script>
+'use strict';
+const key='warmline:v1';
+const kinds={pending:'Not reached',safe:'Checked in',help:'Follow up first'};
+const tasks=['Agree on a check-in time','Keep a charged phone or battery available','Choose who handles the next round'];
+const blank=()=>({people:[],tasks:[]});
+let data=blank();try{const saved=JSON.parse(localStorage.getItem(key));if(saved&&Array.isArray(saved.people)&&Array.isArray(saved.tasks))data=saved}catch{}
+const el=id=>document.getElementById(id);
+const txt=(n,t)=>{el(n).textContent=t};
+function persist(message){try{localStorage.setItem(key,JSON.stringify(data));txt('status',message)}catch{txt('status','Browser storage is unavailable. Download a handoff before closing.')} render();}
+function signal(){txt('signal',navigator.onLine?'● On this device':'● Offline · changes stay here')}
+window.addEventListener('online',signal);window.addEventListener('offline',signal);signal();
+function person(name,kind='pending'){return {id:globalThis.crypto?.randomUUID?.()??'person-'+Date.now()+'-'+Math.random(),name,kind,at:kind==='pending'?null:Date.now()};}
+function render(){
+ const list=el('contacts');list.replaceChildren();
+ for(const row of data.people){
+  const li=document.createElement('div');li.className='contact';
+  const meta=document.createElement('div');
+  const label=document.createElement('label');label.htmlFor=row.id;label.textContent=row.name; meta.append(label);
+  const s=document.createElement('small');s.className=row.kind==='help'?'urgent':'';s.textContent=kinds[row.kind];meta.append(s);li.append(meta);
+  const sel=document.createElement('select');sel.id=row.id;
+  for(const [value,label] of Object.entries(kinds))sel.add(new Option(label,value,false,value===row.kind));
+  sel.addEventListener('change',()=>{row.kind=sel.value;row.at=Date.now();persist('Saved on this device.');document.getElementById(row.id)?.focus();});li.append(sel);
+  if(row.at){const d=document.createElement('small');d.className='time';d.textContent='Updated '+new Date(row.at).toLocaleString();li.append(d);}
+  list.append(li);
+ }
+ if(!data.people.length){const p=document.createElement('p');p.className='muted';p.textContent='Your board is empty.';list.append(p);}
+ const safe=data.people.filter(x=>x.kind==='safe').length;
+ txt('all',data.people.length);txt('safe',safe);txt('open',data.people.length-safe);
+ const a=data.people.find(x=>x.kind==='help')??data.people.find(x=>x.kind==='pending');
+ txt('next-title',a ? (a.kind==='help'?'Follow up first: ':'Try next: ')+a.name : data.people.length ? 'Everyone on this board is checked in' : 'No check-ins on this board');
+ txt('next-detail',a?'Contact them outside Warmline, then update the board.':data.people.length?'Confirm who will handle the next round.':'Add a person or try the sample board.');
+ const checklist=el('checklist');checklist.replaceChildren();
+ tasks.forEach((item,i)=>{const label=document.createElement('label');const box=document.createElement('input');box.type='checkbox';box.dataset.task=i;box.checked=data.tasks.includes(i);box.addEventListener('change',()=>{data.tasks=box.checked?[...new Set([...data.tasks,i])]:data.tasks.filter(x=>x!==i);persist('Checklist saved.');el('checklist').querySelector('[data-task="'+i+'"]').focus();});label.append(box,item);checklist.append(label);});
+}
+el('add').addEventListener('submit',e=>{e.preventDefault();const input=el('person');const name=input.value.trim();if(!name)return;if(data.people.some(p=>p.name.toLowerCase()===name.toLowerCase())){txt('status','That name is already on the board.');return;}data.people.push(person(name));input.value='';persist('Person added.');input.focus();});
+el('sample').addEventListener('click',()=>{if(data.people.length&&!confirm('Replace the current board with sample data?'))return;data={people:[person('Household A','safe'),person('Neighbor upstairs'),person('Building caretaker','help')],tasks:[]};persist('Sample board loaded. No real people were contacted.');});
+el('clear').addEventListener('click',()=>{if((data.people.length||data.tasks.length)&&!confirm('Clear the board from this browser?'))return;data=blank();persist('Board cleared.');});
+el('export').addEventListener('click',()=>{const content=['Warmline · check-in handoff','Exported '+new Date().toLocaleString(),'','Priority order:',...data.people.slice().sort((a,b)=>['help','pending','safe'].indexOf(a.kind)-['help','pending','safe'].indexOf(b.kind)).map(p=>'- '+kinds[p.kind]+': '+p.name+(p.at?' ('+new Date(p.at).toLocaleString()+')':'')),'','Next round:',...tasks.map((t,i)=>(data.tasks.includes(i)?'[x] ':'[ ] ')+t),'','This file is not sent to anyone automatically.'].join('\n');const u=URL.createObjectURL(new Blob([content],{type:'text/plain'}));const a=document.createElement('a');a.href=u;a.download='warmline-handoff.txt';a.click();setTimeout(()=>URL.revokeObjectURL(u),1500);txt('status','Handoff downloaded. No message was sent.');});
+render();
+if((location.protocol==='https:'||location.hostname==='localhost'||location.hostname==='127.0.0.1')&&navigator.serviceWorker){
+ addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+}
+</script></body></html>
